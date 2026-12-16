@@ -46,34 +46,7 @@ Kelompok **Yang Penting Running**
 - **Database:** MySQL 8.4 (InnoDB), 14 tabel berelasi
 - **Tampilan:** HTML5, CSS3, Bootstrap 5.3, Bootstrap Icons, JavaScript, font Plus Jakarta Sans
 - **Pustaka:** dompdf (PDF), PhpSpreadsheet (Excel), endroid/qr-code (QR code)
-- **Infrastruktur:** Docker Compose, Caddy (produksi), Mailpit (email uji), phpMyAdmin
-
-## Struktur Project
-
-```text
-FP-PBKK-TIKETIN/
-├── 01_SOURCE_CODE/
-│   ├── compose.yaml, compose.prod.yaml
-│   ├── docker/
-│   └── src/
-│       ├── app/
-│       │   ├── Config/          Routes, Filters, Tiketin
-│       │   ├── Controllers/     Auth, Event, AdminEvent, Admin, Booking,
-│       │   │                    Payment, ETicket, Validation, Dashboard, Report
-│       │   ├── Services/        Booking, Payment, Ticket, Referral, Report
-│       │   ├── Models/          User, Event, EventCategory
-│       │   ├── Filters/         RoleFilter, HomeEntryFilter
-│       │   ├── Database/        Migrations, Seeds
-│       │   ├── Commands/        CreateAdmin, ExpireBookings
-│       │   └── Views/           layouts, events, auth, customer, admin, officer, tickets
-│       ├── public/assets/
-│       └── tests/integration/
-├── 02_DATABASE/                 database.sql, ERD.png
-├── 03_DOKUMENTASI/              UseCase.png, Activity Diagram, Screenshot/
-├── 04_LAPORAN/                  Laporan_Final_Project.pdf
-├── 05_VIDEO_DEMO/               Video_Demo.mp4
-└── README.md
-```
+- **Infrastruktur:** Caddy (produksi), Mailpit (email uji), phpMyAdmin
 
 ## 1. Routing dan Hak Akses
 
@@ -108,75 +81,45 @@ Beberapa aturan konsistensi dijaga langsung di database:
 
 ### 1. Beranda
 
-![Beranda](03_DOKUMENTASI/Screenshot/01_beranda.png)
+<img width="1897" height="923" alt="Screenshot 2026-12-16 111623" src="https://github.com/user-attachments/assets/10b45f93-e770-4507-9685-68e625f7921e" />
 
 ### 2. Detail event dan form pemesanan
 
-![Detail event dan form pemesanan](03_DOKUMENTASI/Screenshot/02_detail_event_pemesanan.png)
+<img width="1218" height="922" alt="Screenshot 2026-12-16 112106" src="https://github.com/user-attachments/assets/2518a9fd-6df9-4caf-895c-60401e83a87a" />
 
 ### 3. Booking berhasil dibuat (menunggu pembayaran)
 
-![Booking pending](03_DOKUMENTASI/Screenshot/03_booking_pending.png)
+<img width="1237" height="847" alt="Screenshot 2026-12-16 112150" src="https://github.com/user-attachments/assets/1ad2776f-8150-48bc-8708-825de9dac8c2" />
 
 ### 4. Halaman pembayaran
 
-![Pembayaran pending](03_DOKUMENTASI/Screenshot/04_pembayaran_pending.png)
+<img width="1227" height="852" alt="Screenshot 2026-12-16 112139" src="https://github.com/user-attachments/assets/e6f8b37a-d74f-467a-b0e1-253d90814662" />
 
 ### 5. Pembayaran berhasil, e-ticket terbit
 
-![Pembayaran berhasil](03_DOKUMENTASI/Screenshot/05_pembayaran_berhasil.png)
+<img width="1198" height="846" alt="Screenshot 2026-12-16 112156" src="https://github.com/user-attachments/assets/120d174a-ee7e-412d-b932-ebca1ac29775" />
 
 ### 6. E-ticket PDF dengan QR code
 
-![E-ticket PDF](03_DOKUMENTASI/Screenshot/06_eticket_pdf.png)
+<img width="605" height="695" alt="Screenshot 2026-12-16 112210" src="https://github.com/user-attachments/assets/e7ae652f-a7a2-47da-9b3f-71c41c0cf088" />
 
 ### 7. Dashboard customer
 
-![Dashboard customer](03_DOKUMENTASI/Screenshot/07_dashboard_customer.png)
+<img width="1207" height="921" alt="Screenshot 2026-12-16 112055" src="https://github.com/user-attachments/assets/1f5520b1-3c96-481f-8959-1d9b43576c00" />
 
 ### 8. Dashboard admin
 
-![Dashboard admin](03_DOKUMENTASI/Screenshot/08_dashboard_admin.png)
+<img width="1197" height="850" alt="Screenshot 2026-12-16 111851" src="https://github.com/user-attachments/assets/ff0c47f0-e678-4b4d-a116-d727163d0074" />
 
 ### 9. Kelola event
 
-![Kelola event](03_DOKUMENTASI/Screenshot/09_kelola_event.png)
+<img width="1232" height="623" alt="Screenshot 2026-12-16 111922" src="https://github.com/user-attachments/assets/70914f15-088b-40ed-9d19-bd21a5f3529b" />
 
 ### 10. Form edit event
 
-![Form edit event](03_DOKUMENTASI/Screenshot/10_form_edit_event.png)
-
-### 11. Laporan dan export PDF/Excel
-
-![Laporan](03_DOKUMENTASI/Screenshot/11_laporan.png)
+<img width="1207" height="877" alt="Screenshot 2026-12-16 111929" src="https://github.com/user-attachments/assets/a025f25a-e55f-40d2-b06b-7c089f25101e" />
 
 ## Cara Menjalankan
-
-Butuh Docker Desktop.
-
-```bash
-cd 01_SOURCE_CODE
-cp .env.example .env          # isi kedua password database
-cp src/env src/.env           # pakai password database yang sama
-docker compose up -d --build
-docker compose exec app composer install
-docker compose exec app php spark migrate
-docker compose exec app php spark db:seed DatabaseSeeder
-```
-
-| Layanan             | Alamat                |
-| ------------------- | --------------------- |
-| Aplikasi            | http://localhost:8080 |
-| phpMyAdmin          | http://localhost:8081 |
-| Mailpit (email uji) | http://localhost:8025 |
-
-Akun demo (password `password123`): `admin@tiketin.test`, `organizer@tiketin.test`, `officer@tiketin.test`, `customer@tiketin.test`.
-
-Menjalankan pengujian:
-
-```bash
-docker compose exec app php vendor/bin/phpunit
-```
 
 ## Catatan
 
