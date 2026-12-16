@@ -9,8 +9,8 @@ Aplikasi: <https://yangpentingrunning.my.id>
 | Nama                    | NRP        | Tugas utama |
 |-------------------------|------------|-------------|
 | Danish Faiq Ibad Yuadi  | 5025241038 | Autentikasi dan role, pemesanan dan expiry booking, kode referral, dashboard dan laporan, penyusunan laporan |
-| Liem, Alfred Haryanto   | 5025241100 | Desain antarmuka dan halaman publik, CRUD event, kategori tiket, officer, manajemen user dan activity log |
-| Bramantya Saputra       | 5025241098 | Setup proyek, Docker dan skema basis data, pembayaran dan refund, e-ticket dan check-in, deployment VPS |
+| Bramantya Saputra       | 5025241098 | Desain antarmuka dan halaman publik, CRUD event, kategori tiket, officer, manajemen user dan activity log |
+| Liem, Alfred Haryanto   | 5025241100 | Setup proyek, Docker dan skema basis data, pembayaran dan refund, e-ticket dan check-in, deployment VPS |
 
 ## Fitur Utama
 
