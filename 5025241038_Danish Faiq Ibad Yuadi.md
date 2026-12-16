@@ -121,11 +121,50 @@ Beberapa aturan konsistensi dijaga langsung di database:
 
 ## Cara Menjalankan
 
+Butuh PHP 8.3 atau lebih baru, Composer, MySQL 8, dan koneksi internet untuk memuat pustaka antarmuka.
+
+1. Buat database `tiketin` dan `tiketin_test`, lalu salin berkas konfigurasi:
+
+   ```bash
+   cd 01_SOURCE_CODE
+   cp src/env src/.env
+   ```
+
+2. Isi kredensial database di `src/.env` dan tambahkan host untuk database pengujian:
+
+   ```ini
+   database.tests.hostname = localhost
+   ```
+
+3. Pasang dependensi, siapkan database, dan jalankan aplikasi:
+
+   ```bash
+   cd src
+   composer install
+   php spark migrate
+   php spark db:seed DatabaseSeeder
+   php spark serve
+   ```
+
+Buka `http://localhost:8080`.
+
+Akun demo (password `password123`):
+
+| Role      | Email                    |
+| --------- | ------------------------ |
+| Admin     | `admin@tiketin.test`     |
+| Organizer | `organizer@tiketin.test` |
+| Officer   | `officer@tiketin.test`   |
+| Customer  | `customer@tiketin.test`  |
+
+Menjalankan pengujian (22 tes integrasi PHPUnit pada database `tiketin_test`), dari folder `src`:
+
+```bash
+php vendor/bin/phpunit
+```
+
 ## Catatan
 
-- Pengembangan awal dilakukan bersama di laboratorium dan di-deploy dari repositori kerja
-  [freddskii/tiketinpbkk](https://github.com/freddskii/tiketinpbkk). Kode kemudian dimasukkan
-  ke repositori ini per modul oleh anggota yang mengerjakannya.
 - Jika `payment.serverKey` di `src/.env` tidak diisi, aplikasi memakai simulator pembayaran bawaan
   (tombol *Simulate: pay* / *Simulate: fail*).
 - Booking yang tidak dibayar diubah menjadi expired setiap 60 detik oleh container `scheduler`.
