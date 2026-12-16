@@ -11,7 +11,7 @@ Kelompok **Yang Penting Running**
 | NRP        | Nama                   |
 | ---------- | ---------------------- |
 | 5025241038 | Danish Faiq Ibad Yuadi |
-| 5025241100 | Alfred Haryanto Liem   |
+| 5025241100 | Liem, Alfred Haryanto   |
 | 5025241098 | Bramantya Saputra      |
 
 ## Tentang Project
