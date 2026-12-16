@@ -2,6 +2,14 @@
 
 **Sistem Pemesanan dan Pengelolaan Tiket Acara Berbasis Web**
 
+Daftar Anggota Kelompok:
+
+| NRP        | Nama                   |
+| ---------- | ---------------------- |
+| 5025241038 | Danish Faiq Ibad Yuadi |
+| 5025241100 | Liem, Alfred Haryanto   |
+| 5025241098 | Bramantya Saputra      |
+
 ## 1. Pendahuluan
 
 ### 1.1 Latar Belakang
